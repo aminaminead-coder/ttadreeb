@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>تدريب | اختبارات النحو - أ. أحمد عيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink-navy: #0F2A3D;
+      --ink-navy-2: #16394F;
+      --paper: #F7F3EA;
+      --paper-2: #EFE8D8;
+      --gold: #B9862F;
+      --gold-light: #D9A84E;
+      --text: #1B2733;
+      --text-soft: #4A5A68;
+      --success: #2F7D5A;
+      --success-bg: #E4F1EA;
+      --danger: #B3432B;
+      --danger-bg: #F7E7E1;
+      --card: #FFFFFF;
+      --border: #E1D8C2;
+      --shadow: 0 10px 30px rgba(15, 42, 61, 0.1);
+      --radius: 16px;
+      --ajtah-green: #1e5631;
+    }
+
+    body.dark {
+      --ink-navy: #0B1620;
+      --ink-navy-2: #0F2130;
+      --paper: #0B1620;
+      --paper-2: #122334;
+      --gold: #D9A84E;
+      --gold-light: #EAC177;
+      --text: #EDE6D6;
+      --text-soft: #AEBAC4;
+      --success: #4BAE84;
+      --success-bg: #123326;
+      --danger: #E07158;
+      --danger-bg: #33170F;
+      --card: #122334;
+      --border: #1E3547;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--paper);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      transition: background .3s ease, color .3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .display { font-family: 'Amiri', serif; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* ===== Header ===== */
+    header.topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: linear-gradient(180deg, var(--ink-navy) 0%, var(--ink-navy-2) 100%);
+      color: #F7F3EA; padding: 12px 20px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+    }
+    .topbar-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .seal {
+      width: 52px; height: 52px; flex: none; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 60%, #8a621f 100%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.35), inset 0 0 0 3px rgba(255,255,255,0.25);
+      color: #20140a; font-family: 'Amiri', serif; font-weight: 700; font-size: 24px;
+    }
+    .brand-titles { display: flex; flex-direction: column; line-height: 1.35; }
+    .brand-titles .t1 { font-family: 'Amiri', serif; font-weight: 700; font-size: 19px; color: #F7F3EA; }
+    .brand-titles .t2 { font-size: 12.5px; color: #C9D3DA; font-weight: 500; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06);
+      color: #F7F3EA; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: .2s;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.16); }
+
+    /* بانر المنصة */
+    .ajtah-banner {
+      background: var(--ajtah-green); color: white; text-align: center;
+      padding: 16px 16px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+      font-weight: 600; font-size: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-bottom: 3px solid #d4af37;
+    }
+    .ajtah-buttons { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    .ajtah-big-btn {
+      background: #ffffff; color: #1e5631; padding: 10px 22px; border-radius: 40px;
+      font-weight: 800; font-size: 17px; text-decoration: none;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2); transition: 0.2s;
+      display: inline-flex; align-items: center; gap: 6px; border: none;
+    }
+    .ajtah-big-btn:hover { background: #f0f0f0; transform: scale(1.03); }
+    .wa-subscribe-btn {
+      background: #25D366; color: #fff; padding: 10px 22px; border-radius: 40px;
+      font-weight: 800; font-size: 16px; text-decoration: none;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2); transition: 0.2s;
+      display: inline-flex; align-items: center; gap: 8px; border: none;
+    }
+    .wa-subscribe-btn:hover { background: #1fb257; transform: scale(1.03); }
+    .ajtah-desc {
+      margin: 0; font-size: 14px; font-weight: 500; opacity: 0.95;
+      background: rgba(255,255,255,0.15); padding: 6px 18px; border-radius: 20px;
+    }
+
+    /* ===== Layout ===== */
+    main { max-width: 1100px; margin: 0 auto; padding: 28px 18px 60px; flex: 1; width: 100%; }
+    .credit { text-align: center; color: var(--text-soft); font-size: 13px; margin-top: 2px; }
+
+    /* ===== Home screen ===== */
+    .hero { text-align: center; padding: 34px 16px 10px; }
+    .hero h1 { font-family: 'Amiri', serif; font-size: clamp(28px,4vw,42px); margin: 0 0 8px; color: var(--text); font-weight: 700; }
+    .hero p { color: var(--text-soft); font-size: 16px; margin: 0 auto; max-width: 640px; line-height: 1.9; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 30px; }
+    .test-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; position: relative; box-shadow: var(--shadow); text-align: right;
+      display: flex; flex-direction: column; gap: 10px; transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .test-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(15,42,61,0.16); }
+    .test-num {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--paper-2); color: var(--gold);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;
+      font-family: 'Amiri', serif; border: 1px solid var(--border);
+    }
+    .test-card h3 { margin: 4px 0 0; font-size: 18px; font-weight: 800; }
+    .test-card p { margin: 0; color: var(--text-soft); font-size: 13.5px; line-height: 1.8; }
+    .test-card .meta { display: flex; gap: 10px; font-size: 12px; color: var(--text-soft); flex-wrap: wrap; }
+    .test-card .meta span { background: var(--paper-2); padding: 4px 9px; border-radius: 20px; border: 1px solid var(--border); }
+    .start-btn {
+      margin-top: 8px; background: var(--ink-navy); color: #F7F3EA; border: none; border-radius: 10px;
+      padding: 11px 14px; font-weight: 700; font-size: 14.5px; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .start-btn:hover { background: var(--ink-navy-2); }
+    .test-card.comprehensive {
+      background: linear-gradient(135deg, var(--ink-navy), var(--ink-navy-2));
+      color: #F7F3EA; border: 1px solid var(--gold);
+    }
+    .test-card.comprehensive p, .test-card.comprehensive .meta span { color: #D8E0E6; }
+    .test-card.comprehensive .meta span { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); }
+    .test-card.comprehensive .test-num { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); }
+    .test-card.comprehensive .start-btn { background: var(--gold); color: #241705; }
+    .test-card.comprehensive .start-btn:hover { background: var(--gold-light); }
+
+    .info-strip { margin-top: 34px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .info-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
+    .info-box .num { font-family: 'Amiri', serif; font-weight: 700; font-size: 22px; color: var(--gold); }
+    .info-box .lbl { font-size: 12.5px; color: var(--text-soft); margin-top: 4px; }
+
+    /* شريط المنصة داخل الاختبارات */
+    .platform-mini-bar {
+      display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+      background: var(--ink-navy); color: #F7F3EA; padding: 10px 18px; border-radius: 14px;
+      margin-bottom: 20px; font-weight: 600; font-size: 14px; box-shadow: var(--shadow);
+    }
+    .mini-platform-btn, .mini-wa-btn {
+      background: var(--gold); color: #241705; padding: 8px 18px; border-radius: 30px;
+      font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none; transition: 0.2s;
+    }
+    .mini-wa-btn { background: #25D366; color: #fff; }
+    .mini-platform-btn:hover { background: var(--gold-light); }
+    .mini-wa-btn:hover { background: #1fb257; }
+
+    /* ===== Test screen ===== */
+    .exam-wrap { max-width: 760px; margin: 0 auto; }
+    .exam-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+    .exam-title { font-weight: 800; font-size: 16px; }
+    .exam-title small { display: block; font-weight: 500; color: var(--text-soft); font-size: 12.5px; margin-top: 2px; }
+    .progress-track { height: 8px; background: var(--paper-2); border-radius: 20px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 22px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); width: 0%; transition: width .3s ease; }
+    .timer-ring {
+      width: 56px; height: 56px; border-radius: 50%; position: relative; flex: none;
+      display: flex; align-items: center; justify-content: center;
+      background: conic-gradient(var(--gold) calc(var(--p,100)*1%), var(--paper-2) 0);
+      transition: background .2s linear;
+    }
+    .timer-ring::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--card); }
+    .timer-ring span { position: relative; font-weight: 800; font-size: 15px; color: var(--text); }
+    .timer-ring.warn { --gold: var(--danger); }
+    .q-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 22px; box-shadow: var(--shadow); }
+    .q-num { color: var(--gold); font-weight: 800; font-size: 13px; margin-bottom: 8px; }
+    .q-text { font-size: 19px; font-weight: 700; line-height: 1.9; margin: 0 0 20px; }
+    .options { display: flex; flex-direction: column; gap: 11px; }
+    .opt {
+      display: flex; align-items: center; gap: 12px; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 13px 16px; background: var(--paper); font-size: 15.5px; font-weight: 600; text-align: right; transition: .15s;
+    }
+    .opt:hover { border-color: var(--gold); }
+    .opt .bullet { width: 28px; height: 28px; border-radius: 50%; flex: none; background: var(--paper-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: var(--text-soft); }
+    .opt.correct { background: var(--success-bg); border-color: var(--success); }
+    .opt.correct .bullet { background: var(--success); color: #fff; border-color: var(--success); }
+    .opt.wrong { background: var(--danger-bg); border-color: var(--danger); }
+    .opt.wrong .bullet { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .opt:disabled { cursor: default; }
+    .opt:not(:disabled):active { transform: scale(0.99); }
+    .feedback-row { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .feedback-tag { font-weight: 800; font-size: 14px; padding: 8px 14px; border-radius: 20px; display: none; }
+    .feedback-tag.show { display: inline-block; }
+    .feedback-tag.ok { background: var(--success-bg); color: var(--success); }
+    .feedback-tag.bad { background: var(--danger-bg); color: var(--danger); }
+    .row-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .ghost-btn { background: transparent; border: 1.5px solid var(--border); color: var(--text); padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 13.5px; }
+    .ghost-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .next-btn { background: var(--ink-navy); color: #F7F3EA; border: none; padding: 9px 20px; border-radius: 10px; font-weight: 800; font-size: 14px; display: none; }
+    .next-btn.show { display: inline-block; }
+    .next-btn:hover { background: var(--ink-navy-2); }
+    .explain-box { margin-top: 14px; background: var(--paper-2); border: 1px dashed var(--gold); border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.9; color: var(--text-soft); display: none; }
+    .explain-box.show { display: block; }
+
+    /* ===== Break screen ===== */
+    .break-screen { text-align: center; padding: 60px 20px; max-width: 520px; margin: 0 auto; }
+    .break-screen .big-num { font-family: 'Amiri', serif; font-size: 56px; font-weight: 700; color: var(--gold); }
+    .break-screen h2 { margin: 10px 0 6px; font-size: 22px; }
+    .break-screen p { color: var(--text-soft); }
+
+    /* ===== Results screen ===== */
+    .result-wrap { max-width: 640px; margin: 0 auto; text-align: center; }
+    .stamp { width: 150px; height: 150px; border-radius: 50%; margin: 10px auto 18px; display: flex; align-items: center; justify-content: center; flex-direction: column; border: 6px solid var(--success); color: var(--success); font-family: 'Amiri', serif; transform: rotate(-6deg); }
+    .stamp.fail { border-color: var(--danger); color: var(--danger); }
+    .stamp .pct { font-size: 34px; font-weight: 700; }
+    .stamp .lbl { font-size: 14px; font-weight: 700; letter-spacing: 1px; }
+    .result-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0; }
+    .result-summary .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 8px; }
+    .result-summary .box .n { font-size: 20px; font-weight: 800; color: var(--gold); }
+    .result-summary .box .l { font-size: 12px; color: var(--text-soft); margin-top: 3px; }
+    .result-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 26px; }
+    .primary-btn { background: var(--ink-navy); color: #F7F3EA; border: none; padding: 12px 22px; border-radius: 10px; font-weight: 800; font-size: 14.5px; }
+    .primary-btn:hover { background: var(--ink-navy-2); }
+    .review-list { text-align: right; display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+    .review-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .review-item .rq { font-weight: 700; margin-bottom: 8px; font-size: 14.5px; }
+    .review-item .ra { font-size: 13.5px; margin: 3px 0; }
+    .review-item .ra.ok { color: var(--success); }
+    .review-item .ra.bad { color: var(--danger); }
+    .review-item .rex { font-size: 13px; color: var(--text-soft); margin-top: 8px; background: var(--paper-2); border-radius: 8px; padding: 8px 10px; }
+
+    /* ===== Promo Overlay (إعلان كل دقيقتين) ===== */
+    .promo-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(11,22,32,0.85); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .promo-overlay.show { display: flex; }
+    .promo-card {
+      background: var(--card); border-radius: 24px; max-width: 500px; width: 100%;
+      padding: 32px 24px; text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+      border: 2px solid var(--gold);
+    }
+    .promo-card h2 { font-family: 'Amiri', serif; font-size: 24px; margin: 0 0 12px; color: var(--gold); }
+    .promo-card p { color: var(--text-soft); font-size: 15px; line-height: 1.9; margin: 0 0 22px; }
+    .promo-buttons { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .promo-platform-btn {
+      background: var(--ajtah-green); color: #fff; padding: 12px 26px; border-radius: 40px;
+      font-weight: 800; font-size: 16px; text-decoration: none; border: none;
+      display: inline-flex; align-items: center; gap: 8px; transition: 0.2s;
+    }
+    .promo-platform-btn:hover { background: #144224; transform: scale(1.03); }
+    .promo-close-btn {
+      background: transparent; border: 2px solid var(--border); color: var(--text);
+      padding: 10px 24px; border-radius: 40px; font-weight: 800; font-size: 15px;
+      transition: 0.2s;
+    }
+    .promo-close-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hidden { display: none !important; }
+    @media(max-width: 520px) {
+      .result-summary { grid-template-columns: 1fr 1fr; }
+      .brand-titles .t1 { font-size: 16px; }
+      .q-text { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="seal">اج</div>
+      <div class="brand-titles">
+        <span class="t1">التدريب  - أ. أحمد عيد</span>
+        <span class="t2">اختبارات النحو - محاكاة الجهاز المركزي للتنظيم والإدارة</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="homeBtn" title="الصفحة الرئيسية">⌂</button>
+      <button class="icon-btn" id="themeBtn" title="الوضع الليلي/النهاري">☾</button>
+    </div>
+  </div>
+</header>
+
+<!-- بانر منصة اجتاز -->
+<div class="ajtah-banner">
+  <div class="ajtah-text">📚 لمتابعة جميع الاختبارات والشروحات والملفات انضم إلى منصة اجتاز</div>
+  <div class="ajtah-buttons">
+    <a href="https://egtaz.online/" target="_blank" rel="noopener" class="ajtah-big-btn">منصة اجتاز اضغط هنا</a>
+    <a href="https://wa.me/201126874320" target="_blank" rel="noopener" class="wa-subscribe-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.11c-.24.68-1.4 1.33-1.94 1.4-.5.07-1.12.1-1.8-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.13-4.9-4.32-.14-.19-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+      للاشتراك اضغط هنا
+    </a>
+  </div>
+  <div class="ajtah-desc">المنصة متوفر بها شروحات واختبارات وتسريبات وملفات PDF للمسابقة</div>
+</div>
+
+<main>
+  <!-- ===================== HOME SCREEN ===================== -->
+  <section id="screen-home">
+    <div class="hero">
+      <h1 class="display">كيف تتقن النحو</h1>
+      <p>خمسة اختبارات إلكترونية محاكية لاختبار الجهاز المركزي للتنظيم والإدارة — تخصص اللغة العربية، بالإضافة إلى اختبار شامل. كل اختبار 30 سؤالًا، بزمن 15 ثانية لكل سؤال، وتصحيح فوري مع شرح لكل إجابة. المنصة تحت إشراف أ. أحمد عيد - منصة اجتاز.</p>
+    </div>
+    <div class="grid" id="testGrid"></div>
+    <div class="info-strip">
+      <div class="info-box"><div class="num">90%</div><div class="lbl">نسبة النجاح المطلوبة</div></div>
+      <div class="info-box"><div class="num">15s</div><div class="lbl">الزمن لكل سؤال</div></div>
+      <div class="info-box"><div class="num">150</div><div class="lbl">سؤالًا في المجموع</div></div>
+      <div class="info-box"><div class="num">5</div><div class="lbl">اختبارات + اختبار شامل</div></div>
+    </div>
+    <p class="credit">إعداد: أ. أحمد عيد &nbsp;|&nbsp; منصة اجتاز</p>
+  </section>
+
+  <!-- ===================== TEST SCREEN ===================== -->
+  <section id="screen-test" class="hidden">
+    <div class="exam-wrap">
+      <div class="platform-mini-bar">
+        <span>📌 انضم لمنصة اجتاز للمزيد</span>
+        <a href="https://egtaz.online/" target="_blank" class="mini-platform-btn">📚 منصة اجتاز</a>
+        <a href="https://wa.me/201126874320" target="_blank" class="mini-wa-btn">💬 واتساب للاشتراك</a>
+      </div>
+
+      <div class="exam-top">
+        <div class="exam-title" id="examTitle">الاختبار الأول
+          <small id="examSub">السؤال 1 من 30</small>
+        </div>
+        <div class="timer-ring" id="timerRing" style="--p:100"><span id="timerText">15</span></div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num" id="qNum">السؤال 1</div>
+        <p class="q-text" id="qText"></p>
+        <div class="options" id="optionsWrap"></div>
+
+        <div class="feedback-row">
+          <span class="feedback-tag" id="feedbackTag"></span>
+          <div class="row-btns">
+            <button class="ghost-btn" id="explainBtn">عرض الشرح</button>
+            <button class="next-btn" id="nextBtn">السؤال التالي ←</button>
+          </div>
+        </div>
+        <div class="explain-box" id="explainBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BREAK SCREEN ===================== -->
+  <section id="screen-break" class="hidden">
+    <div class="break-screen">
+      <div class="big-num" id="breakCount">10</div>
+      <h2>فاصل قصير ⏸️</h2>
+      <p id="breakText">أحسنت! استعد للانتقال إلى الجزء التالي من الاختبار الشامل خلال ثوانٍ...</p>
+    </div>
+  </section>
+
+  <!-- ===================== RESULTS SCREEN ===================== -->
+  <section id="screen-results" class="hidden">
+    <div class="result-wrap">
+      <div class="stamp" id="stamp">
+        <div class="pct" id="stampPct">0%</div>
+        <div class="lbl" id="stampLbl">ناجح</div>
+      </div>
+      <h2 id="resultTitle" style="font-family:'Amiri',serif;font-size:24px;margin:0 0 6px;"></h2>
+      <p id="resultDesc" style="color:var(--text-soft);"></p>
+
+      <div class="result-summary">
+        <div class="box"><div class="n" id="rCorrect">0</div><div class="l">إجابات صحيحة</div></div>
+        <div class="box"><div class="n" id="rWrong">0</div><div class="l">إجابات خاطئة</div></div>
+        <div class="box"><div class="n" id="rTotal">0</div><div class="l">إجمالي الأسئلة</div></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="primary-btn" id="retryBtn">إعادة الاختبار</button>
+        <button class="ghost-btn" id="backHomeBtn">العودة للرئيسية</button>
+      </div>
+
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== PROMO OVERLAY (إعلان كل دقيقتين) ===================== -->
+<div class="promo-overlay" id="promoOverlay">
+  <div class="promo-card">
+    <h2 class="display">🌟 انضم إلى منصة اجتاز</h2>
+    <p>كل تسريبات المسابقات متوفرة على منصة اجتاز<br>شروحات واختبارات وملفات PDF<br>جميع المحاور: جدارات، تربوي، معلومات عامة، حاسب آلي، لغة عربية للجميع وتخصص</p>
+    <div class="promo-buttons">
+      <a href="https://egtaz.online/" target="_blank" class="promo-platform-btn">📚 منصة اجتاز</a>
+      <button class="promo-close-btn" id="promoCloseBtn">إغلاق ✕</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const QUESTIONS = {
+    1: [
+      { q: "أي مما يأتي علامة من علامات الاسم؟", o: ["قد", "السين", "التنوين", "لم"], c: 2, e: "من علامات الاسم قبول التنوين، وهو نون ساكنة زائدة تلحق آخر الاسم لفظًا لا كتابة." },
+      { q: "أيّ الأفعال الآتية فعل ماضٍ؟", o: ["يكتبُ", "اكتبْ", "كتبَ", "كاتبٌ"], c: 2, e: "كتبَ فعل ماضٍ لدلالته على حدث وقع وانتهى قبل زمن التكلم، وهو مبني على الفتح." },
+      { q: "من علامات الفعل المضارع دخول:", o: ["تاء التأنيث الساكنة", "السين", "حرف الجر", "التنوين"], c: 1, e: "السين وسوف من علامات الفعل المضارع لأنهما تدلان على المستقبل ولا تدخلان إلا عليه." },
+      { q: "الحرف هو ما دل على معنى في غيره، ومنه:", o: ["كتاب", "يذهب", "من", "محمد"], c: 2, e: "«من» حرف جر لا معنى له في ذاته، وإنما يظهر معناه بربطه بين الفعل والاسم بعده." },
+      { q: "الاسم المُعرب هو:", o: ["ما تتغير حركة آخره بتغير موقعه في الجملة", "ما تلزم حركة آخره حالة واحدة دائمًا", "الفعل الماضي مطلقًا", "حرف الجر"], c: 0, e: "الإعراب هو تغيّر حركة آخر الكلمة بتغيّر العامل الداخل عليها، وأكثر الأسماء معربة." },
+      { q: "البناء هو:", o: ["لزوم آخر الكلمة حركة واحدة لا تتغير", "تغيّر حركة آخر الكلمة", "حذف آخر الكلمة", "زيادة حرف في آخرها"], c: 0, e: "المبني كلمة يلزم آخرها حالة واحدة مهما تغيّر موقعها في الجملة، كالحروف وبعض الأسماء والأفعال." },
+      { q: "أي الأسماء الآتية مبني؟", o: ["الكتاب", "هذا", "المعلم", "القلم"], c: 1, e: "«هذا» اسم إشارة مبني على السكون في محل رفع أو نصب أو جر حسب موقعه." },
+      { q: "«الذي» من:", o: ["الأسماء الموصولة", "أسماء الإشارة", "الضمائر المتصلة", "الأسماء الخمسة"], c: 0, e: "«الذي» اسم موصول مبني يُستعمل للمفرد المذكر، ويحتاج إلى جملة صلة تكمل معناه." },
+      { q: "الضمير «نا» في «كتبنا» ضمير:", o: ["متصل في محل رفع فاعل", "منفصل", "مستتر", "اسم إشارة"], c: 0, e: "«نا» ضمير متصل مبني في محل رفع فاعل، والفعل مبني على السكون لاتصاله به." },
+      { q: "من الضمائر المنفصلة:", o: ["التاء في كتبتُ", "أنتَ", "الياء في كتابي", "نا في ذهبنا"], c: 1, e: "«أنتَ» ضمير منفصل مبني في محل رفع مبتدأ أو فاعل، يُنطق مستقلًا بذاته." },
+      { q: "النكرة اسم يدل على:", o: ["شيء غير معين", "شيء معين بذاته", "فعل حدث", "حرف معنى"], c: 0, e: "النكرة اسم شائع يدل على فرد أو نوع غير معين، بخلاف المعرفة التي تدل على معين." },
+      { q: "من وسائل تعريف الاسم:", o: ["التنوين", "أل التعريف", "النون", "التاء"], c: 1, e: "من أدوات التعريف أل التعريف، والإضافة إلى معرفة، والعلمية، والنداء، والضمائر." },
+      { q: "العَلَم اسم يدل على:", o: ["شخص أو شيء بعينه دون قرينة", "جنس عام غير محدد", "صفة عارضة", "فعل تام"], c: 0, e: "العَلَم اسم معرفة يدل على مسمى معين بذاته من غير حاجة إلى قرينة، مثل: محمد ومصر." },
+      { q: "اسم الإشارة «هؤلاء» يُستخدم للدلالة على:", o: ["المثنى المذكر", "الجمع مطلقًا", "المفرد المؤنث", "المفرد المذكر"], c: 1, e: "«هؤلاء» اسم إشارة للجمع، يُستعمل غالبًا للعاقلين ذكورًا وإناثًا." },
+      { q: "من الأسماء الموصولة الخاصة بالمفرد المذكر:", o: ["الذي", "التي", "اللذان", "اللاتي"], c: 0, e: "«الذي» اسم موصول خاص بالمفرد المذكر، بينما «التي» للمفرد المؤنث." },
+      { q: "«أل» الموصولة تدخل غالبًا على:", o: ["الأفعال المجردة", "المشتقات كاسم الفاعل واسم المفعول", "الحروف", "الضمائر"], c: 1, e: "«أل» الموصولة تدخل على المشتقات فتُؤوَّل مع ما بعدها بمصدر موصول، مثل: جاء المجتهدُ (أي: الذي اجتهد)." },
+      { q: "يُعرب الفعل المضارع إذا:", o: ["لم يتصل بنون التوكيد أو نون النسوة", "اتصل بنون التوكيد المباشرة", "اتصل بنون النسوة", "سُبق بلام الأمر"], c: 0, e: "الفعل المضارع معرب أصلًا، ويُبنى فقط إذا اتصلت به نون النسوة مباشرة (بناء على السكون) أو نون التوكيد المباشرة (بناء على الفتح)." },
+      { q: "«لم» تجزم الفعل المضارع وتقلب زمنه إلى:", o: ["المضي", "المستقبل", "الحال", "لا تغيّر الزمن"], c: 0, e: "«لم» حرف نفي وجزم وقلب، يقلب زمن الفعل المضارع من الحال أو الاستقبال إلى المضي." },
+      { q: "من حروف الجر:", o: ["قد", "لن", "عن", "لم"], c: 2, e: "«عن» من حروف الجر الأصلية التي تجر الاسم بعدها، بخلاف «قد» و«لن» و«لم» فهي من أدوات الفعل." },
+      { q: "«إنّ» وأخواتها تدخل على:", o: ["الجملة الفعلية", "الجملة الاسمية", "الفعل المضارع فقط", "الفعل الماضي فقط"], c: 1, e: "«إنّ» وأخواتها حروف ناسخة تدخل على الجملة الاسمية فتنصب المبتدأ اسمًا لها وترفع الخبر خبرًا لها." },
+      { q: "علامة جزم الفعل المضارع الصحيح الآخر:", o: ["السكون", "الفتحة", "حذف النون", "حذف حرف العلة"], c: 0, e: "يُجزم المضارع الصحيح الآخر بالسكون الظاهر على آخره." },
+      { q: "علامة جزم الفعل المضارع المعتل الآخر:", o: ["السكون", "حذف حرف العلة", "الفتحة", "الضمة"], c: 1, e: "يُجزم المضارع المعتل الآخر بحذف حرف العلة من آخره نيابة عن السكون." },
+      { q: "فعل الأمر يُبنى دائمًا على:", o: ["ما يُجزم به مضارعه", "الفتح دائمًا", "الضم دائمًا", "الكسر دائمًا"], c: 0, e: "فعل الأمر مبني، وتُقاس علامة بنائه على العلامة التي يُجزم بها مضارعه المخاطب به." },
+      { q: "يُبنى الفعل الماضي على الفتح إلا إذا:", o: ["اتصل بواو الجماعة فيُبنى على الضم، أو بتاء الفاعل ونا الفاعلين ونون النسوة فيُبنى على السكون", "بُني على الفتح دائمًا بلا استثناء", "أُعرب دائمًا", "بُني على الكسر"], c: 0, e: "الأصل في الفعل الماضي البناء على الفتح، ويخرج عنه في حالات اتصاله بضمائر معينة كما في الخيار الأول." },
+      { q: "من حروف العطف:", o: ["الواو", "قد", "لن", "لام الأمر"], c: 0, e: "الواو من أشهر حروف العطف، وتفيد مطلق الجمع بين المتعاطفين." },
+      { q: "كان وأخواتها أفعال ناسخة:", o: ["ترفع المبتدأ اسمًا لها وتنصب الخبر خبرًا لها", "تنصب المبتدأ وترفع الخبر", "لا تؤثر في الجملة الاسمية", "تدخل على الجملة الفعلية فقط"], c: 0, e: "كان وأخواتها تدخل على المبتدأ والخبر فترفع الأول اسمًا لها وتنصب الثاني خبرًا لها." },
+      { q: "إنّ وأخواتها:", o: ["تنصب المبتدأ اسمًا لها وترفع الخبر خبرًا لها", "ترفع المبتدأ وتنصب الخبر", "تجزم الفعل المضارع", "تجر الاسم بعدها"], c: 0, e: "إنّ وأخواتها حروف مشبهة بالفعل، تنصب الاسم وترفع الخبر، عكس عمل كان وأخواتها." },
+      { q: "«لا» النافية للجنس تعمل عمل إنّ بشرط:", o: ["نفي الجنس نصًا واتصالها باسمها النكرة مباشرة", "أن تدخل على معرفة", "أن يفصل بينها وبين اسمها فاصل", "أن تسبق بحرف جر"], c: 0, e: "من شروط عمل «لا» النافية للجنس أن ينفى بها الجنس كله وأن يتصل اسمها النكرة بها بلا فاصل." },
+      { q: "المثنى يُرفع بـ:", o: ["الألف", "الواو", "الياء", "الضمة"], c: 0, e: "يُرفع المثنى بالألف نيابة عن الضمة، وينصب ويجر بالياء." },
+      { q: "جمع المذكر السالم يُرفع بـ:", o: ["الواو", "الألف", "الياء", "الفتحة"], c: 0, e: "يُرفع جمع المذكر السالم بالواو نيابة عن الضمة، وينصب ويجر بالياء." },
+    ],
+    2: [
+      { q: "الفاعل اسم مرفوع دائمًا يقع:", o: ["قبل الفعل", "بعد الفعل ويدل على من قام بالفعل", "في محل نصب", "مجرورًا دائمًا"], c: 1, e: "الفاعل اسم مرفوع يُذكر بعد فعله أو ما ناب عنه، ويدل على من قام بالفعل أو اتصف به." },
+      { q: "علامة رفع الفاعل الأصلية:", o: ["الألف", "الضمة", "الواو", "الياء"], c: 1, e: "الأصل في رفع الفاعل الضمة الظاهرة أو المقدرة، وتنوب عنها علامات فرعية في مواضع معينة." },
+      { q: "نائب الفاعل يحل محل:", o: ["المفعول به فقط", "المبتدأ", "الفاعل المحذوف بعد بناء الفعل للمجهول", "الحال"], c: 2, e: "إذا حُذف الفاعل وبُني الفعل للمجهول ناب عنه اسم يأخذ حكمه في الرفع، ويسمى نائب الفاعل." },
+      { q: "الفعل المبني للمجهول من «كتبَ»:", o: ["كاتِب", "يكتب", "كُتِبَ", "اكتب"], c: 2, e: "يُبنى الماضي للمجهول بضم أوله وكسر ما قبل آخره، فتصبح «كتبَ» «كُتِبَ»." },
+      { q: "المبتدأ اسم مرفوع يقع:", o: ["في أول الجملة الاسمية غالبًا ويحتاج إلى خبر", "في وسط الجملة دائمًا", "بعد الفعل مباشرة", "قبل حرف الجر"], c: 0, e: "المبتدأ اسم مرفوع مجرد من العوامل اللفظية يبدأ به الكلام غالبًا، ويُسند إليه خبر يتم به المعنى." },
+      { q: "الخبر هو:", o: ["ما يكمل معنى المبتدأ ويُسند إليه", "الفاعل نفسه", "المفعول به", "نائب الفاعل"], c: 0, e: "الخبر جزء أساسي في الجملة الاسمية يتمم معنى المبتدأ، ولا تتم الفائدة بدونه." },
+      { q: "من أنواع الخبر:", o: ["مفرد وجملة وشبه جملة", "اسم فقط", "فعل فقط", "حرف فقط"], c: 0, e: "يأتي الخبر مفردًا (غير جملة ولا شبه جملة)، أو جملة اسمية أو فعلية، أو شبه جملة (ظرف أو جار ومجرور)." },
+      { q: "في جملة «العلمُ نورٌ» يُعرب «نورٌ»:", o: ["خبرًا مرفوعًا", "مبتدأ", "حالًا", "نائب فاعل"], c: 0, e: "«نورٌ» خبر مفرد مرفوع للمبتدأ «العلمُ»، وعلامة رفعه الضمة الظاهرة." },
+      { q: "«كان» فعل ماضٍ ناقص يدخل على المبتدأ والخبر فـ:", o: ["يرفع الاسم وينصب الخبر", "ينصب الاسم ويرفع الخبر", "يجزم الاسم", "لا يؤثر فيهما"], c: 0, e: "كان الناقصة من الأفعال الناسخة التي ترفع المبتدأ ويسمى اسمها، وتنصب الخبر ويسمى خبرها." },
+      { q: "من أخوات «كان»:", o: ["أصبح", "إنّ", "لعلّ", "ليت"], c: 0, e: "«أصبح» من الأفعال الناسخة الملحقة بكان، تدل على اتصاف الاسم بالخبر وقت الصباح." },
+      { q: "«ما زال» من:", o: ["أخوات كان (الأفعال الناسخة)", "أخوات إنّ", "حروف الجر", "أدوات الشرط"], c: 0, e: "«ما زال» من أفعال الاستمرار الملحقة بكان وأخواتها، وتفيد استمرار اتصاف الاسم بالخبر." },
+      { q: "اسم «إنّ» يُعرب:", o: ["منصوبًا", "مرفوعًا", "مجرورًا", "مجزومًا"], c: 0, e: "إنّ وأخواتها تنصب المبتدأ ويسمى اسمها، بعكس كان التي ترفع اسمها." },
+      { q: "خبر «إنّ» يُعرب:", o: ["مرفوعًا", "منصوبًا", "مجرورًا", "مجزومًا"], c: 0, e: "يبقى خبر إنّ مرفوعًا كما كان قبل دخولها، بخلاف اسمها الذي يُنصب." },
+      { q: "من أخوات «إنّ»:", o: ["لكنَّ", "كان", "أصبح", "ظلّ"], c: 0, e: "«لكنَّ» من الحروف المشبهة بالفعل الملحقة بإنّ، وتفيد الاستدراك." },
+      { q: "«ليت» من أخوات إنّ وتفيد:", o: ["التمني", "الاستدراك", "التشبيه", "التوكيد"], c: 0, e: "«ليت» حرف مشبه بالفعل يفيد تمني حصول أمر محبوب مستحيل أو بعيد الحصول." },
+      { q: "«لعلّ» تفيد:", o: ["الترجي", "التمني", "النفي", "الشرط"], c: 0, e: "«لعلّ» حرف يفيد الترجي في الأمور الممكنة، أو الإشفاق في المكروهة." },
+      { q: "إذا تقدم خبر «كان» على اسمها نحو «كان مجتهدًا الطالبُ» فإن «مجتهدًا»:", o: ["يصبح اسمًا لكان", "يظل خبرًا منصوبًا مقدمًا", "يصبح فاعلًا", "يصبح مبتدأ"], c: 1, e: "يجوز تقديم خبر كان على اسمها في أكثر الأحوال، ويبقى حكمه الإعرابي كخبر منصوب." },
+      { q: "الفاعل قد يكون:", o: ["اسمًا ظاهرًا أو ضميرًا مستترًا أو متصلًا", "حرفًا فقط", "فعلًا فقط", "جملة فقط دائمًا"], c: 0, e: "يأتي الفاعل اسمًا ظاهرًا، أو ضميرًا متصلًا كالتاء والواو، أو ضميرًا مستترًا تقديره هو أو هي." },
+      { q: "في جملة «نجح المجتهدُ» الفاعل:", o: ["المجتهدُ", "نجح", "الجملة كلها", "محذوف"], c: 0, e: "«المجتهدُ» فاعل مرفوع وعلامة رفعه الضمة الظاهرة." },
+      { q: "إذا كان الفاعل مؤنثًا حقيقي التأنيث اتصل الفعل الماضي بـ:", o: ["تاء التأنيث الساكنة", "واو الجماعة", "نون النسوة", "ياء المخاطبة"], c: 0, e: "تلحق تاء التأنيث الساكنة آخر الفعل الماضي عند إسناده إلى فاعل مؤنث مفرد، نحو: نجحَتْ فاطمةُ." },
+      { q: "المصدر المؤول من «أن والفعل» يمكن أن يقع:", o: ["فاعلًا", "حرف جر", "أداة شرط", "أداة استثناء"], c: 0, e: "يُؤوَّل «أن» مع الفعل بمصدر صريح، فيصح وقوعه فاعلًا أو مبتدأ أو مفعولًا به ونحو ذلك." },
+      { q: "نائب الفاعل يأخذ حكم الفاعل في:", o: ["الرفع", "النصب", "الجر", "الجزم"], c: 0, e: "نائب الفاعل يشارك الفاعل في كونه مرفوعًا، وإن اختلفا في كون أحدهما محذوفًا." },
+      { q: "عند بناء الفعل المضارع للمجهول يُضم أوله ويُفتح ما قبل آخره، مثل:", o: ["يُكرَم", "يَكرُم", "كَرُمَ", "أكرَمَ"], c: 0, e: "يُبنى المضارع للمجهول بضم أوله وفتح ما قبل آخره، فتصبح «يُكرِم» «يُكرَم»." },
+      { q: "المبتدأ قد يكون:", o: ["نكرة مسوّغة أو معرفة", "نكرة غير مسوّغة فقط", "فعلًا", "حرفًا"], c: 0, e: "الأصل في المبتدأ أن يكون معرفة، ويجوز أن يكون نكرة إذا وُجد مسوّغ يفيدها كالوصف أو التقديم بحرف جر ونحوه." },
+      { q: "خبر المبتدأ إذا كان جملة فعلية لا بد أن يشتمل على:", o: ["رابط يربطه بالمبتدأ كضمير يعود عليه", "حرف جر", "أداة شرط", "أداة استثناء"], c: 0, e: "لا بد للجملة الواقعة خبرًا من رابط يربطها بالمبتدأ، وأشهره الضمير العائد عليه." },
+      { q: "«بات» من أخوات كان وتدل على:", o: ["اقتران الخبر بالليل (المبيت)", "النفي", "الشرط", "الاستثناء"], c: 0, e: "«بات» من الأفعال الناقصة الدالة على وقت معين، وهو اتصاف الاسم بالخبر ليلًا." },
+      { q: "الفعل «دام» من أخوات كان ولا يعمل إلا مسبوقًا بـ:", o: ["«ما» المصدرية الظرفية", "«لا»", "«إن»", "«قد»"], c: 0, e: "يشترط في عمل «دام» أن تسبقها «ما» المصدرية الظرفية، نحو: اجتهد ما دمتَ قادرًا." },
+      { q: "إذا اتصل بـ«إنّ» ضمير نصب فإنه يُعرب:", o: ["اسمها في محل نصب", "خبرها", "فاعلها", "مفعولًا به"], c: 0, e: "الضمائر المتصلة بإنّ وأخواتها كالياء والكاف والهاء تُعرب في محل نصب اسمًا لها." },
+      { q: "تُخفَّف «إنّ» أحيانًا إلى «إنْ» فتصبح:", o: ["مهملة لا تعمل غالبًا", "تعمل عمل كان", "تجزم الفعل", "تجر الاسم"], c: 0, e: "إذا خُفِّفت إنّ بطل عملها غالبًا، وكثر عندئذٍ اقتران خبرها باللام الفارقة." },
+      { q: "الفعل الناسخ «صار» يفيد:", o: ["التحوّل من حال إلى حال", "الاستمرار", "النفي", "التوكيد"], c: 0, e: "«صار» من أخوات كان الدالة على التحول والانتقال، نحو: صار الجوُّ باردًا." },
+    ],
+    3: [
+      { q: "المفعول به اسم منصوب يقع عليه:", o: ["فعل الفاعل", "الفاعل نفسه", "الفعل مباشرة بلا فاعل", "لا شيء"], c: 0, e: "المفعول به اسم منصوب يقع عليه فعل الفاعل، أي أنه الذي وقع عليه الحدث." },
+      { q: "علامة نصب المفعول به الأصلية:", o: ["الضمة", "الكسرة", "الفتحة", "السكون"], c: 2, e: "الأصل في نصب المفعول به الفتحة الظاهرة أو المقدرة، وتنوب عنها علامات فرعية أحيانًا." },
+      { q: "المفعول المطلق مصدر يؤكد الفعل أو يبيّن:", o: ["نوعه أو عدده", "فاعله", "زمانه فقط", "مكانه فقط"], c: 0, e: "المفعول المطلق مصدر من لفظ الفعل يُذكر لتوكيده، أو بيان نوعه، أو بيان عدده." },
+      { q: "«ضربتُه ضربًا» كلمة «ضربًا» مفعول مطلق:", o: ["لتوكيد الفعل", "لبيان النوع", "لبيان العدد", "حال"], c: 0, e: "جاء المصدر «ضربًا» مجردًا من أي وصف أو إضافة فدل على مجرد توكيد وقوع الفعل." },
+      { q: "«سرتُ سيرَ الأبطال» كلمة «سيرَ» مفعول مطلق:", o: ["مبيّن للنوع", "مؤكد للفعل", "مبيّن للعدد", "نائب فاعل"], c: 0, e: "إضافة المصدر إلى ما بعده أفادت بيان نوع السير، فهو مفعول مطلق مبيّن للنوع." },
+      { q: "«ضربتُه ضربتين» كلمة «ضربتين» مفعول مطلق:", o: ["مبيّن للعدد", "مؤكد للفعل", "مبيّن للنوع", "تمييز"], c: 0, e: "دلت صيغة «فَعْلتين» على تكرار الحدث مرتين، فهي مفعول مطلق مبيّن للعدد." },
+      { q: "المفعول لأجله اسم منصوب يبيّن:", o: ["سبب وقوع الفعل", "زمان الفعل", "مكان الفعل", "نوع الفعل"], c: 0, e: "المفعول لأجله مصدر قلبي منصوب يُذكر لبيان سبب وقوع الفعل والداعي إليه." },
+      { q: "«قمتُ احترامًا للمعلم» كلمة «احترامًا»:", o: ["مفعول لأجله", "مفعول مطلق", "مفعول فيه", "حال"], c: 0, e: "«احترامًا» مصدر قلبي بيّن سبب القيام، فهو مفعول لأجله منصوب." },
+      { q: "المفعول فيه (ظرف الزمان أو المكان) يُنصب على معنى:", o: ["«في»", "«من»", "«على»", "الباء"], c: 0, e: "سُمي مفعولًا فيه لأن الفعل وقع فيه، وهو متضمن معنى حرف الجر «في»." },
+      { q: "«سافرتُ ليلًا» كلمة «ليلًا»:", o: ["ظرف زمان (مفعول فيه)", "ظرف مكان", "مفعول مطلق", "حال"], c: 0, e: "«ليلًا» اسم يدل على وقت وقوع الفعل، فهو ظرف زمان منصوب." },
+      { q: "«جلستُ أمامَ المعلم» كلمة «أمامَ»:", o: ["ظرف مكان (مفعول فيه)", "ظرف زمان", "مفعول به", "تمييز"], c: 0, e: "«أمامَ» اسم يدل على مكان وقوع الفعل، فهو ظرف مكان منصوب." },
+      { q: "الحال وصف فَضلة منصوب يبيّن:", o: ["هيئة صاحبها عند وقوع الفعل", "سبب الفعل", "عدد الفعل", "مكان الفعل"], c: 0, e: "الحال اسم نكرة منصوب يصف هيئة صاحبه (صاحب الحال) وقت حدوث الفعل." },
+      { q: "صاحب الحال لا بد أن يكون غالبًا:", o: ["معرفة", "نكرة دائمًا", "فعلًا", "حرفًا"], c: 0, e: "الأصل في صاحب الحال أن يكون معرفة، والحال نفسها نكرة." },
+      { q: "«جاء الطالبُ مسرعًا» كلمة «مسرعًا»:", o: ["حال منصوب", "مفعول به", "تمييز", "نعت"], c: 0, e: "«مسرعًا» وصف بيّن هيئة الطالب عند المجيء، فهو حال منصوب." },
+      { q: "التمييز اسم نكرة منصوب يزيل:", o: ["الغموض عن اسم أو نسبة قبله", "سبب الفعل", "زمن الفعل", "الفاعل"], c: 0, e: "التمييز يُذكر لبيان المقصود المبهم من اسم سابق (تمييز ذات) أو من نسبة سابقة (تمييز نسبة)." },
+      { q: "«اشتريتُ كيلو أرزًّا» كلمة «أرزًّا»:", o: ["تمييز منصوب", "حال", "مفعول مطلق", "مفعول لأجله"], c: 0, e: "بيّنت كلمة «أرزًّا» المقصود المبهم من «كيلو»، فهي تمييز ذات منصوب." },
+      { q: "«طاب محمدٌ نفسًا» كلمة «نفسًا»:", o: ["تمييز نسبة", "تمييز ذات", "حال", "مفعول به"], c: 0, e: "بيّنت «نفسًا» الجهة التي انصب عليها الطيب في الجملة، فهي تمييز نسبة (ملحوظ)." },
+      { q: "أسلوب الاستثناء يتكون من مستثنى منه وأداة استثناء ومستثنى، ومن أشهر أدواته:", o: ["إلا", "لولا", "لو", "إنْ"], c: 0, e: "«إلا» أشهر أدوات الاستثناء، ويختلف حكم المستثنى بعدها حسب تمام الكلام ونفيه أو إثباته." },
+      { q: "إذا كان الكلام تامًا مثبتًا فإن المستثنى بـ«إلا» يُعرب:", o: ["منصوبًا وجوبًا على الاستثناء", "مرفوعًا", "مجرورًا", "تابعًا لما قبله فقط"], c: 0, e: "في حالة الكلام التام المثبت يجب نصب المستثنى بإلا على الاستثناء، نحو: حضر الطلابُ إلا طالبًا." },
+      { q: "إذا كان الكلام تامًا منفيًا جاز في المستثنى بـ«إلا»:", o: ["النصب على الاستثناء أو الإتباع على البدلية", "النصب فقط", "الجر فقط", "الرفع فقط"], c: 0, e: "في التام المنفي يجوز نصب المستثنى على الاستثناء، أو إتباعه لما قبله بدلًا، نحو: ما حضر الطلابُ إلا طالبًا/طالبٌ." },
+      { q: "إذا كان الكلام ناقصًا منفيًا فإن المستثنى بـ«إلا» يُعرب:", o: ["حسب موقعه في الجملة (على حسب العوامل)", "منصوبًا دائمًا", "مجرورًا دائمًا", "مرفوعًا دائمًا"], c: 0, e: "في الناقص المنفي يُعرب ما بعد إلا حسب موقعه الأصلي في الجملة، لأنه في حكم عدم وجود إلا." },
+      { q: "«غير» و«سوى» أداتا استثناء تعربان:", o: ["إعراب الاسم الواقع بعد «إلا»، ويُجر ما بعدهما بالإضافة", "حرفين مبنيين دائمًا", "فعلين", "ظرفين مبنيين"], c: 0, e: "«غير» و«سوى» اسمان يأخذان إعراب المستثنى بإلا في مواضعه، ويكون ما بعدهما مضافًا إليه مجرورًا." },
+      { q: "المنادى المضاف يُعرب:", o: ["منصوبًا", "مبنيًا على الضم", "مرفوعًا", "مجزومًا"], c: 0, e: "المنادى المضاف من المنادى المعرب، ويُنصب لأنه لم يستوفِ شروط بناء المنادى المفرد العلم." },
+      { q: "المنادى العلم المفرد يُبنى في محل نصب على:", o: ["ما يُرفع به", "الفتح دائمًا", "الكسر دائمًا", "النصب دائمًا"], c: 0, e: "يُبنى المنادى العلم المفرد على الضم غالبًا (أي على ما كان يُرفع به قبل النداء) في محل نصب." },
+      { q: "«يا طالبَ العلمِ اجتهدْ» كلمة «طالبَ»:", o: ["منادى مضاف منصوب", "منادى مفرد مبني", "نعت", "بدل"], c: 0, e: "«طالبَ» منادى مضاف إلى «العلم»، فهو من المنادى المعرب المنصوب." },
+      { q: "من صيغ التعجب القياسية:", o: ["ما أفعلَه وأفعِلْ به", "ما أفعلَه فقط", "أفعِلْ به فقط", "لا شيء مما سبق"], c: 0, e: "للتعجب صيغتان قياسيتان: «ما أفعلَه» و«أفعِلْ به»، وكلتاهما تفيدان التعجب من صفة زائدة." },
+      { q: "في صيغة «ما أجملَ السماءَ» فإن «ما»:", o: ["نكرة تامة مبنية في محل رفع مبتدأ", "اسم استفهام", "اسم موصول", "حرف نفي"], c: 0, e: "«ما» في صيغة التعجب القياسية نكرة تامة بمعنى «شيء»، مبنية في محل رفع مبتدأ، وجملة التعجب بعدها خبر." },
+      { q: "المفعول معه اسم منصوب يقع بعد واو بمعنى:", o: ["«مع»", "«على»", "«في»", "«من»"], c: 0, e: "واو المعية تدل على المصاحبة، والاسم بعدها مفعول معه منصوب." },
+      { q: "«سرتُ والنيلَ» كلمة «النيلَ»:", o: ["مفعول معه منصوب", "معطوف مرفوع", "حال", "مفعول به"], c: 0, e: "جاءت «النيلَ» بعد واو المعية دالة على المصاحبة لا المشاركة في الفعل، فهي مفعول معه." },
+      { q: "من المنصوبات في اللغة العربية:", o: ["المفعول به والمفعول المطلق والحال والتمييز والمستثنى", "الفاعل ونائب الفاعل فقط", "المبتدأ والخبر فقط", "حروف الجر فقط"], c: 0, e: "تشمل المنصوبات عدة أبواب أشهرها المفاعيل الخمسة، والحال، والتمييز، والمستثنى، والمنادى." },
+    ],
+    4: [
+      { q: "الاسم المجرور يكون بعد:", o: ["حرف جر أو بالإضافة", "فعل مباشرة", "حرف عطف فقط", "أداة نفي"], c: 0, e: "يُجر الاسم إما بحرف من حروف الجر، أو بإضافته إلى اسم آخر." },
+      { q: "علامة الجر الأصلية:", o: ["الفتحة", "الضمة", "الكسرة", "السكون"], c: 2, e: "الأصل في علامة الجر الكسرة الظاهرة أو المقدرة، وتنوب عنها الفتحة أو الياء في مواضع معينة." },
+      { q: "من حروف الجر:", o: ["قد", "لن", "مِن", "لام الأمر"], c: 2, e: "«مِن» من أشهر حروف الجر الأصلية التي تجر الاسم الواقع بعدها." },
+      { q: "المضاف إليه يكون دائمًا:", o: ["مجرورًا", "مرفوعًا", "منصوبًا", "مجزومًا"], c: 0, e: "المضاف إليه اسم يُجر دائمًا سواء كانت الإضافة لفظية أم معنوية." },
+      { q: "«كتابُ الطالبِ» كلمة «الطالبِ»:", o: ["فاعل", "مفعول به", "مضاف إليه مجرور", "نعت"], c: 2, e: "«الطالبِ» مضاف إليه مجرور وعلامة جره الكسرة الظاهرة." },
+      { q: "التابع يأخذ إعراب:", o: ["المبتدأ دائمًا", "متبوعه", "الفعل دائمًا", "لا يتأثر بما قبله"], c: 1, e: "التوابع (النعت والعطف والتوكيد والبدل) تتبع ما قبلها في إعرابه رفعًا ونصبًا وجرًا." },
+      { q: "من أنواع التوابع:", o: ["النعت والعطف والتوكيد والبدل", "الفاعل والمفعول", "الحال والتمييز", "المبتدأ والخبر"], c: 0, e: "التوابع أربعة أبواب: النعت، وعطف النسق، والتوكيد، والبدل." },
+      { q: "النعت (الصفة) يتبع منعوته في:", o: ["الإعراب والتعريف والتنكير والعدد والنوع", "المعنى فقط", "الحركة فقط", "الصيغة فقط"], c: 0, e: "يطابق النعت الحقيقي منعوته في الإعراب، والتعريف أو التنكير، والإفراد أو التثنية أو الجمع، والتذكير أو التأنيث." },
+      { q: "«جاء الطالبُ المجتهدُ» كلمة «المجتهدُ»:", o: ["نعت مرفوع", "بدل", "عطف بيان", "توكيد"], c: 0, e: "«المجتهدُ» وصف تابع لـ«الطالبُ» يبيّن صفة فيه، فهو نعت مرفوع." },
+      { q: "من حروف العطف:", o: ["الواو والفاء وثم", "إنّ ولكنَّ", "كان وأصبح", "إلا وغير"], c: 0, e: "من حروف العطف: الواو، والفاء، وثم، وأو، وأم، ولا، وبل، ولكن الخفيفة، وحتى أحيانًا." },
+      { q: "المعطوف يتبع المعطوف عليه في:", o: ["الإعراب", "المعنى فقط", "الجنس فقط", "العدد فقط"], c: 0, e: "يشارك المعطوف المعطوف عليه في حكمه الإعرابي رفعًا ونصبًا وجرًا." },
+      { q: "من ألفاظ التوكيد المعنوي:", o: ["نفسه وعينه وكلا وكلتا وكل وجميع", "إلا وغير", "لكن", "أم"], c: 0, e: "التوكيد المعنوي يكون بألفاظ معينة أشهرها: النفس، والعين، وكلا، وكلتا، وكل، وجميع، وعامة." },
+      { q: "التوكيد اللفظي يكون بـ:", o: ["تكرار اللفظ نفسه أو مرادفه", "استخدام ألفاظ خاصة كالنفس والعين", "حرف عطف", "أداة استثناء"], c: 0, e: "التوكيد اللفظي يتحقق بإعادة اللفظ ذاته أو ما يرادفه معنى، نحو: جاء جاء المعلمُ." },
+      { q: "البدل تابع يُذكر توضيحًا أو تكميلًا، وينقسم إلى:", o: ["بدل مطابق وبدل بعض من كل وبدل اشتمال", "بدل مرفوع فقط", "بدل منصوب فقط", "بدل مجرور فقط"], c: 0, e: "للبدل ثلاثة أقسام رئيسية: بدل كل من كل (مطابق)، وبدل بعض من كل، وبدل اشتمال." },
+      { q: "«أعجبني الطالبُ خُلقُه» كلمة «خُلقُه»:", o: ["بدل اشتمال مرفوع", "بدل مطابق", "بدل بعض من كل", "نعت"], c: 0, e: "دلت «خُلقُه» على صفة مشتملة في الطالب لا على جزء منه ولا مطابقة له، فهي بدل اشتمال." },
+      { q: "الممنوع من الصرف اسم لا يُنوّن ولا يُجر بالكسرة، بل بـ:", o: ["الفتحة نيابة عنها", "الضمة", "السكون", "الياء"], c: 0, e: "يُجر الممنوع من الصرف بالفتحة نيابة عن الكسرة إذا خلا من أل والإضافة." },
+      { q: "من صيغ منتهى الجموع الممنوعة من الصرف:", o: ["مساجد ومصابيح", "كتب وأقلام", "رجال ونساء", "بيوت وأشجار"], c: 0, e: "صيغة منتهى الجموع هي كل جمع تكسير بعد ألف تكسيره حرفان أو ثلاثة أوسطها ساكن، مثل: مساجد ومصابيح." },
+      { q: "الاسم الأعجمي العلم الممنوع من الصرف مثل:", o: ["إبراهيم", "محمد", "علي", "كريم"], c: 0, e: "«إبراهيم» علم أعجمي زائد على ثلاثة أحرف، فهو ممنوع من الصرف." },
+      { q: "صيغة «أفعل» التفضيل تُمنع من الصرف مثل:", o: ["أفضل وأحمد (علم)", "أفضل فقط", "أحمد فقط", "لا تمنع"], c: 0, e: "تُمنع صيغة أفعل من الصرف سواء بقيت للتفضيل كأفضل، أو نُقلت علمًا كأحمد." },
+      { q: "العلم المؤنث الممنوع من الصرف مثل:", o: ["فاطمة وزينب", "محمد وعليّ", "كتاب وقلم", "رجل وبيت"], c: 0, e: "الأعلام المؤنثة سواء بالتاء كفاطمة أو بالمعنى كزينب تُمنع من الصرف." },
+      { q: "العلم الأعجمي الزائد على ثلاثة أحرف يُمنع من الصرف مثل:", o: ["إبراهيم", "نوح", "هند", "شمس"], c: 0, e: "يُشترط في منع العلم الأعجمي من الصرف أن يزيد على ثلاثة أحرف، أما الثلاثي الساكن الوسط كنوح فيُصرف." },
+      { q: "الاسم الممنوع من الصرف إذا أُضيف أو دخلت عليه «أل» يُجر بـ:", o: ["الكسرة", "الفتحة", "الضمة", "السكون"], c: 0, e: "يعود للممنوع من الصرف جره بالكسرة إذا أضيف أو دخلت عليه أل التعريف." },
+      { q: "عطف البيان تابع يشبه:", o: ["النعت في التوضيح لكنه جامد غالبًا", "المفعول به", "الحال", "المصدر"], c: 0, e: "عطف البيان تابع جامد يوضح متبوعه كما يوضحه النعت المشتق، ويطابقه في التعريف والتنكير غالبًا." },
+      { q: "من معاني حرف الجر «على»:", o: ["الاستعلاء", "الظرفية", "السببية", "الاستثناء"], c: 0, e: "من أبرز معاني «على» الاستعلاء الحسي أو المعنوي." },
+      { q: "من المعاني الأساسية لحرف الجر «في»:", o: ["الظرفية", "الاستعلاء", "القسم", "التبعيض"], c: 0, e: "«في» حرف جر يفيد أساسًا الظرفية الزمانية أو المكانية." },
+      { q: "تنقسم الإضافة إلى:", o: ["إضافة لفظية وإضافة معنوية", "إضافة مرفوعة ومنصوبة فقط", "إضافة اسمية وفعلية", "لا تنقسم"], c: 0, e: "تنقسم الإضافة إلى معنوية (تفيد المضاف تعريفًا أو تخصيصًا) ولفظية (لا تفيده تعريفًا)." },
+      { q: "الإضافة المعنوية تفيد المضاف:", o: ["التعريف أو التخصيص", "التنكير", "الجزم", "النصب دائمًا"], c: 0, e: "الإضافة المعنوية تكسب المضاف تعريفًا إن كان المضاف إليه معرفة، أو تخصيصًا إن كان نكرة." },
+      { q: "جمع المؤنث السالم يُجر بـ:", o: ["الكسرة", "الياء", "الفتحة نيابة عن الكسرة", "الواو"], c: 0, e: "يُجر جمع المؤنث السالم بالكسرة، وهي نفسها علامة نصبه أيضًا نيابة عن الفتحة." },
+      { q: "الأسماء الخمسة (أب، أخ، حم، فو، ذو) تُجر بـ:", o: ["الياء", "الكسرة", "الفتحة", "الضمة"], c: 0, e: "تُجر الأسماء الخمسة بالياء نيابة عن الكسرة إذا استوفت شروط إعرابها بالحروف." },
+      { q: "جمع المذكر السالم يُجر بـ:", o: ["الياء", "الواو", "الألف", "الكسرة"], c: 0, e: "يُجر جمع المذكر السالم بالياء نيابة عن الكسرة، وهي نفسها علامة نصبه." },
+    ],
+    5: [
+      { q: "أسلوب الشرط يتكون من:", o: ["أداة شرط وفعل شرط وجواب شرط", "أداة نفي وفعل", "أداة استثناء ومستثنى", "حرف جر ومجرور"], c: 0, e: "يتألف أسلوب الشرط من ثلاثة أركان: أداة الشرط، وفعل الشرط، وجواب الشرط (جزاؤه)." },
+      { q: "من أدوات الشرط الجازمة:", o: ["إنْ", "إذا", "لو", "لولا"], c: 0, e: "«إنْ» أم أدوات الشرط الجازمة، تجزم فعلين مضارعين هما فعل الشرط وجوابه." },
+      { q: "«إذا» أداة شرط:", o: ["غير جازمة، تختص غالبًا بالفعل الماضي لفظًا وتفيد الاستقبال", "جازمة تجزم فعلين", "حرف جر", "اسم موصول"], c: 0, e: "«إذا» ظرف لما يُستقبل من الزمان، تدل على الشرط دون أن تجزم، ويليها غالبًا فعل ماضٍ لفظًا مستقبل المعنى." },
+      { q: "«لو» حرف شرط يفيد:", o: ["امتناع الجواب لامتناع الشرط", "الشرط الجازم", "التمني", "النفي"], c: 0, e: "«لو» حرف امتناع لامتناع، يدل على انتفاء الجواب بسبب انتفاء الشرط في الماضي." },
+      { q: "يُجزم فعل الشرط وجوابه في أدوات الشرط الجازمة إذا:", o: ["كانا مضارعين", "كانا ماضيين", "كان أحدهما اسمًا", "لا يُجزمان أبدًا"], c: 0, e: "تجزم أداة الشرط الجازمة فعلين مضارعين هما فعل الشرط وجوابه، أما إن كانا ماضيين فيبقيان في محل جزم." },
+      { q: "«لولا» حرف امتناع لوجود يفيد:", o: ["امتناع الجواب لوجود الشرط", "وجوب الجواب", "جزم الفعل", "نفي الجواب"], c: 0, e: "«لولا» تدل على امتناع الجواب بسبب وجود الشرط، ويليها مبتدأ مرفوع خبره محذوف وجوبًا." },
+      { q: "«لا» النافية للجنس تعمل عمل:", o: ["إنّ فتنصب اسمها وترفع خبرها", "كان فترفع اسمها وتنصب خبرها", "حروف الجر", "أدوات الشرط"], c: 0, e: "تعمل «لا» النافية للجنس عمل إنّ عند استيفاء شروطها، فتنصب اسمها وترفع خبرها." },
+      { q: "من شروط عمل «لا» النافية للجنس:", o: ["أن يكون اسمها وخبرها نكرتين وألا يفصل بينها وبين اسمها فاصل", "أن يكون اسمها معرفة", "أن تدخل على فعل", "أن تسبق بحرف جر"], c: 0, e: "يشترط لعمل لا النافية للجنس نفي الجنس على سبيل التنصيص، وأن يكون اسمها وخبرها نكرتين متصلين بها." },
+      { q: "«لا طالبَ علمٍ مقصرٌ» اسم «لا» هنا:", o: ["مضاف منصوب علامته الفتحة", "مبني على الفتح", "مرفوع", "مجرور"], c: 0, e: "لما كان اسم لا مضافًا (طالبَ علمٍ) أُعرب منصوبًا لا مبنيًا، وعلامة نصبه الفتحة." },
+      { q: "أسلوب الإغراء يُستخدم لحث المخاطب على أمر محمود، ومنه:", o: ["الصدقَ الصدقَ (بالتكرار للتوكيد)", "إياك والكذب", "النداء", "الاستثناء"], c: 0, e: "الإغراء تنبيه المخاطب على أمر محمود ليفعله، ويُذكر المُغرى به منصوبًا وقد يُكرر للتوكيد." },
+      { q: "أسلوب التحذير يُستخدم لتنبيه المخاطب من أمر مذموم، ومنه:", o: ["إياك والكذبَ", "الصدقَ الصدقَ", "يا محمدُ", "إلا زيدًا"], c: 0, e: "التحذير تنبيه المخاطب على أمر مكروه ليجتنبه، ومن صوره: إياك وكذا." },
+      { q: "الأفعال الخمسة هي كل فعل مضارع اتصلت به:", o: ["ألف الاثنين أو واو الجماعة أو ياء المخاطبة", "تاء التأنيث", "نون النسوة", "نون التوكيد"], c: 0, e: "تُعرف الأفعال الخمسة باتصال مضارعها بألف الاثنين، أو واو الجماعة، أو ياء المخاطبة." },
+      { q: "تُرفع الأفعال الخمسة بـ:", o: ["ثبوت النون", "الضمة", "الألف", "الواو"], c: 0, e: "تُرفع الأفعال الخمسة بثبوت النون في آخرها نيابة عن الضمة." },
+      { q: "تُنصب الأفعال الخمسة وتُجزم بـ:", o: ["حذف النون", "الفتحة", "السكون", "الضمة"], c: 0, e: "تُنصب الأفعال الخمسة وتُجزم بحذف النون من آخرها نيابة عن الفتحة والسكون." },
+      { q: "تُرفع الأسماء الخمسة بـ:", o: ["الواو", "الألف", "الياء", "الضمة"], c: 0, e: "تُرفع الأسماء الخمسة بالواو نيابة عن الضمة إذا استوفت شروط إعرابها بالحروف." },
+      { q: "تُنصب الأسماء الخمسة بـ:", o: ["الألف", "الواو", "الياء", "الفتحة"], c: 0, e: "تُنصب الأسماء الخمسة بالألف نيابة عن الفتحة." },
+      { q: "من شروط إعراب الأسماء الخمسة بالحروف أن تكون:", o: ["مفردة مضافة لغير ياء المتكلم مكبَّرة", "مثناة", "مجموعة", "نكرة"], c: 0, e: "يشترط في إعراب الأسماء الخمسة بالحروف أن تكون مفردة، مكبَّرة، ومضافة لغير ياء المتكلم." },
+      { q: "يُنصب المثنى ويُجر بـ:", o: ["الياء", "الألف", "الواو", "الضمة"], c: 0, e: "يُنصب المثنى ويُجر بالياء نيابة عن الفتحة والكسرة، ويُرفع بالألف." },
+      { q: "يُنصب جمع المؤنث السالم بـ:", o: ["الكسرة نيابة عن الفتحة", "الفتحة", "الياء", "الواو"], c: 0, e: "يُنصب جمع المؤنث السالم بالكسرة نيابة عن الفتحة، وهي نفسها علامة جره." },
+      { q: "يتغير في جمع التكسير:", o: ["بناء المفرد الداخلي عند الجمع", "آخر الكلمة فقط بزيادة حرف", "لا يتغير شيء", "يُحذف آخر حرف فقط"], c: 0, e: "جمع التكسير يتغير فيه بناء المفرد الداخلي (الصيغة الصرفية) عند تحويله إلى الجمع، بخلاف الجمعين السالمين." },
+      { q: "الفعل اللازم هو فعل:", o: ["لا يحتاج إلى مفعول به ليتم معناه", "يحتاج إلى مفعول به", "يحتاج إلى مفعولين", "يُبنى للمجهول دائمًا"], c: 0, e: "الفعل اللازم يكتفي بفاعله وحده لتمام المعنى، ولا يتعدى أثره إلى مفعول به." },
+      { q: "الفعل المتعدي هو فعل:", o: ["يحتاج إلى مفعول به واحد أو أكثر", "لا يحتاج إلى مفعول", "يُجزم دائمًا", "مبني دائمًا"], c: 0, e: "الفعل المتعدي يتجاوز أثره الفاعل إلى مفعول به واحد أو أكثر ليتم معناه." },
+      { q: "من الأفعال المتعدية إلى مفعولين أصلهما مبتدأ وخبر:", o: ["ظنّ وأخواتها", "كان وأخواتها", "إنّ وأخواتها", "أفعال الشروع"], c: 0, e: "ظنّ وأخواتها أفعال قلوب تنصب مفعولين أصلهما مبتدأ وخبر، نحو: ظننتُ الجوَّ صحوًا." },
+      { q: "«ظننتُ الامتحانَ سهلًا» كلمتا «الامتحانَ» و«سهلًا»:", o: ["مفعولان به منصوبان لـ ظنّ", "مفعول به وحال", "فاعل ومفعول", "مبتدأ وخبر"], c: 0, e: "نصبت «ظنّ» مفعولين أصلهما مبتدأ وخبر، وهما هنا «الامتحانَ» و«سهلًا»." },
+      { q: "الجملة التي لها محل من الإعراب هي:", o: ["الجملة الواقعة خبرًا أو حالًا أو نعتًا أو مفعولًا به ونحوها", "جملة الصلة دائمًا بلا محل", "الجملة الابتدائية", "جملة جواب القسم"], c: 0, e: "تكون الجملة في محل إعراب إذا حلت محل مفرد يصح تقديره، كالخبر والحال والنعت والمفعول به." },
+      { q: "جملة صلة الموصول:", o: ["لا محل لها من الإعراب", "في محل رفع", "في محل نصب", "في محل جر"], c: 0, e: "جملة الصلة لا محل لها من الإعراب لأنها جزء متمم لمعنى الاسم الموصول لا بدل منه." },
+      { q: "الجملة الابتدائية (الاستئنافية):", o: ["لا محل لها من الإعراب", "في محل رفع مبتدأ", "في محل نصب حال", "في محل جر"], c: 0, e: "الجملة الابتدائية التي يفتتح بها الكلام لا تقع موقع مفرد، فلا محل لها من الإعراب." },
+      { q: "يتكون أسلوب القسم من أداة قسم ومقسم به وجواب قسم، ومن أدواته:", o: ["الواو والباء والتاء", "إلا وغير", "إنْ ولو", "لام الأمر"], c: 0, e: "من أشهر أحرف القسم: الواو، والباء، والتاء، وكلها تجر المقسم به بعدها." },
+      { q: "جواب القسم المثبت المضارع يُؤكد باللام والنون، مثل:", o: ["والله لأجتهدنّ", "والله سأجتهد", "والله أجتهد", "والله اجتهدْ"], c: 0, e: "يجب توكيد جواب القسم المثبت المتصل بلام القسم بنون التوكيد إذا كان مضارعًا دالًا على الاستقبال." },
+      { q: "الفعل المضارع المسبوق بلام القسم وغير المتصل بنون التوكيد يُبنى على:", o: ["الفتح", "الضم", "الكسر", "السكون"], c: 0, e: "إذا اتصلت بالمضارع نون التوكيد المباشرة يُبنى على الفتح، ومن أمثلته المضارع الواقع جوابًا لقسم مؤكدًا بها." },
+    ],
+  };
+
+  const TIME_PER_Q = 15;
+  const BREAK_TIME = 10;
+  const PASS_THRESHOLD = 90;
+
+  const TEST_META = {
+    1: { title: "الاختبار الأول", sub: "أساسيات النحو: أقسام الكلمة، الإعراب والبناء، المعارف والنكرات" },
+    2: { title: "الاختبار الثاني", sub: "المرفوعات: الفاعل، نائب الفاعل، المبتدأ والخبر، كان وإنّ وأخواتهما" },
+    3: { title: "الاختبار الثالث", sub: "المنصوبات: المفاعيل الخمسة، الحال، التمييز، الاستثناء، النداء" },
+    4: { title: "الاختبار الرابع", sub: "المجرورات والتوابع: النعت، العطف، التوكيد، البدل، الممنوع من الصرف" },
+    5: { title: "الاختبار الخامس", sub: "أساليب نحوية: الشرط، لا النافية للجنس، الأفعال والأسماء الخمسة" },
+  };
+
+  let state = {
+    mode: null,
+    testId: null,
+    queue: [],
+    index: 0,
+    correctCount: 0,
+    answers: [],
+    timer: null,
+    timeLeft: TIME_PER_Q,
+    answered: false,
+    breakTimer: null,
+    breakAfter: new Set(),
+  };
+
+  const $ = (sel) => document.querySelector(sel);
+  const screens = {
+    home: $("#screen-home"),
+    test: $("#screen-test"),
+    break: $("#screen-break"),
+    results: $("#screen-results")
+  };
+
+  function showScreen(name) {
+    Object.values(screens).forEach(s => s.classList.add("hidden"));
+    screens[name].classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function initTheme() {
+    const saved = localStorage.getItem("exam_theme");
+    if (saved === "dark") document.body.classList.add("dark");
+    $("#themeBtn").textContent = document.body.classList.contains("dark") ? "☀" : "☾";
+  }
+  $("#themeBtn").addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    const isDark = document.body.classList.contains("dark");
+    localStorage.setItem("exam_theme", isDark ? "dark" : "light");
+    $("#themeBtn").textContent = isDark ? "☀" : "☾";
+  });
+  initTheme();
+
+  function buildHome() {
+    const grid = $("#testGrid");
+    grid.innerHTML = "";
+    for (let i = 1; i <= 5; i++) {
+      const meta = TEST_META[i];
+      const card = document.createElement("div");
+      card.className = "test-card";
+      card.innerHTML = `
+        <div class="test-num">${i}</div>
+        <h3>${meta.title}</h3>
+        <p>${meta.sub}</p>
+        <div class="meta"><span>30 سؤالًا</span><span>15 ثانية / سؤال</span><span>نجاح 90%</span></div>
+        <button class="start-btn" data-test="${i}">ابدأ الاختبار →</button>
+      `;
+      grid.appendChild(card);
+    }
+    const allCard = document.createElement("div");
+    allCard.className = "test-card comprehensive";
+    allCard.innerHTML = `
+      <div class="test-num">★</div>
+      <h3>الاختبار الشامل</h3>
+      <p>يجمع الاختبارات الخمسة معًا (150 سؤالًا) بفاصل راحة 10 ثوانٍ بين كل قسم وآخر.</p>
+      <div class="meta"><span>150 سؤالًا</span><span>15 ثانية / سؤال</span><span>نجاح 90%</span></div>
+      <button class="start-btn" data-test="all">ابدأ الاختبار الشامل →</button>
+    `;
+    grid.appendChild(allCard);
+
+    grid.querySelectorAll(".start-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.test;
+        if (val === "all") startExam("all");
+        else startExam("single", parseInt(val));
+      });
+    });
+  }
+  buildHome();
+
+  function startExam(mode, testId) {
+    state.mode = mode;
+    state.testId = testId || null;
+    state.index = 0;
+    state.correctCount = 0;
+    state.answers = [];
+    state.breakAfter = new Set();
+
+    if (mode === "single") {
+      state.queue = QUESTIONS[testId].map(item => ({ ...item, testId }));
+    } else {
+      state.queue = [];
+      for (let t = 1; t <= 5; t++) {
+        QUESTIONS[t].forEach(item => state.queue.push({ ...item, testId: t }));
+        if (t < 5) state.breakAfter.add(state.queue.length - 1);
+      }
+    }
+    showScreen("test");
+    renderQuestion();
+  }
+
+  function currentExamTitle() {
+    if (state.mode === "single") return TEST_META[state.testId].title;
+    return "الاختبار الشامل";
+  }
+
+  function renderQuestion() {
+    clearInterval(state.timer);
+    state.answered = false;
+    state.timeLeft = TIME_PER_Q;
+
+    const item = state.queue[state.index];
+    const totalQ = state.queue.length;
+
+    $("#examTitle").childNodes[0].nodeValue = currentExamTitle() + " ";
+    $("#examSub").textContent = state.mode === "single"
+      ? `السؤال ${state.index + 1} من ${totalQ}`
+      : `السؤال ${state.index + 1} من ${totalQ} — ${TEST_META[item.testId].title}`;
+
+    $("#progressFill").style.width = ((state.index) / totalQ * 100) + "%";
+    $("#qNum").textContent = "السؤال " + (state.index + 1);
+    $("#qText").textContent = item.q;
+
+    const wrap = $("#optionsWrap");
+    wrap.innerHTML = "";
+    const letters = ["أ", "ب", "ج", "د"];
+    item.o.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.innerHTML = `<span class="bullet">${letters[i]}</span><span>${opt}</span>`;
+      b.addEventListener("click", () => selectAnswer(i));
+      wrap.appendChild(b);
+    });
+
+    $("#feedbackTag").className = "feedback-tag";
+    $("#feedbackTag").textContent = "";
+    $("#nextBtn").className = "next-btn";
+    $("#explainBox").className = "explain-box";
+    $("#explainBox").textContent = item.e;
+    $("#explainBtn").textContent = "عرض الشرح";
+
+    updateTimerUI();
+    state.timer = setInterval(tick, 1000);
+  }
+
+  function tick() {
+    state.timeLeft--;
+    updateTimerUI();
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timer);
+      if (!state.answered) selectAnswer(null);
+    }
+  }
+
+  function updateTimerUI() {
+    $("#timerText").textContent = state.timeLeft;
+    const pct = Math.max(0, (state.timeLeft / TIME_PER_Q) * 100);
+    $("#timerRing").style.setProperty("--p", pct);
+    $("#timerRing").classList.toggle("warn", state.timeLeft <= 5);
+  }
+
+  function selectAnswer(choiceIndex) {
+    if (state.answered) return;
+    state.answered = true;
+    clearInterval(state.timer);
+
+    const item = state.queue[state.index];
+    const correctIdx = item.c;
+    const isCorrect = choiceIndex === correctIdx;
+    if (isCorrect) state.correctCount++;
+
+    const buttons = $("#optionsWrap").querySelectorAll(".opt");
+    buttons.forEach((b, i) => {
+      b.disabled = true;
+      if (i === correctIdx) b.classList.add("correct");
+      if (choiceIndex !== null && i === choiceIndex && i !== correctIdx) b.classList.add("wrong");
+    });
+
+    const tag = $("#feedbackTag");
+    tag.classList.add("show");
+    if (choiceIndex === null) {
+      tag.textContent = "⏱ انتهى الوقت — الإجابة الصحيحة موضحة";
+      tag.classList.add("bad");
+    } else if (isCorrect) {
+      tag.textContent = "✔ إجابة صحيحة";
+      tag.classList.add("ok");
+    } else {
+      tag.textContent = "✘ إجابة خاطئة";
+      tag.classList.add("bad");
+    }
+    $("#nextBtn").classList.add("show");
+
+    state.answers.push({
+      q: item.q, o: item.o, c: correctIdx, e: item.e,
+      chosen: choiceIndex, correct: isCorrect, testId: item.testId
+    });
+  }
+
+  $("#explainBtn").addEventListener("click", () => {
+    const box = $("#explainBox");
+    box.classList.toggle("show");
+    $("#explainBtn").textContent = box.classList.contains("show") ? "إخفاء الشرح" : "عرض الشرح";
+  });
+
+  $("#nextBtn").addEventListener("click", goNext);
+
+  function goNext() {
+    const finishedIndex = state.index;
+    state.index++;
+
+    if (state.mode === "all" && state.breakAfter.has(finishedIndex) && state.index < state.queue.length) {
+      startBreak();
+      return;
+    }
+    if (state.index >= state.queue.length) {
+      finishExam();
+      return;
+    }
+    renderQuestion();
+  }
+
+  function startBreak() {
+    showScreen("break");
+    let t = BREAK_TIME;
+    $("#breakCount").textContent = t;
+    clearInterval(state.breakTimer);
+    state.breakTimer = setInterval(() => {
+      t--;
+      $("#breakCount").textContent = t;
+      if (t <= 0) {
+        clearInterval(state.breakTimer);
+        showScreen("test");
+        renderQuestion();
+      }
+    }, 1000);
+  }
+
+  function finishExam() {
+    const total = state.answers.length;
+    const correct = state.correctCount;
+    const wrong = total - correct;
+    const pct = Math.round((correct / total) * 100);
+    const passed = pct >= PASS_THRESHOLD;
+
+    showScreen("results");
+    const stamp = $("#stamp");
+    stamp.className = "stamp" + (passed ? "" : " fail");
+    $("#stampPct").textContent = pct + "%";
+    $("#stampLbl").textContent = passed ? "ناجح" : "راسب";
+    $("#resultTitle").textContent = passed ? "مبروك! لقد اجتزت الاختبار 🎉" : "لم تصل بعد لنسبة النجاح";
+    $("#resultDesc").textContent = passed
+      ? "أداء ممتاز يعكس إتقانًا جيدًا لقواعد النحو. واصل المراجعة مع منصة اجتاز."
+      : `نسبة النجاح المطلوبة ${PASS_THRESHOLD}%. راجع الشرح الموضح تحت كل سؤال ثم أعد المحاولة.`;
+
+    $("#rCorrect").textContent = correct;
+    $("#rWrong").textContent = wrong;
+    $("#rTotal").textContent = total;
+
+    const list = $("#reviewList");
+    list.innerHTML = "";
+    state.answers.forEach((a, idx) => {
+      const div = document.createElement("div");
+      div.className = "review-item";
+      const chosenText = a.chosen === null ? "لم تتم الإجابة" : a.o[a.chosen];
+      div.innerHTML = `
+        <div class="rq">${idx + 1}. ${a.q}</div>
+        <div class="ra ${a.correct ? 'ok' : 'bad'}">إجابتك: ${chosenText} ${a.correct ? '✔' : '✘'}</div>
+        ${!a.correct ? `<div class="ra ok">الإجابة الصحيحة: ${a.o[a.c]}</div>` : ``}
+        <div class="rex">${a.e}</div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  $("#retryBtn").addEventListener("click", () => {
+    if (state.mode === "single") startExam("single", state.testId);
+    else startExam("all");
+  });
+  $("#backHomeBtn").addEventListener("click", goHome);
+
+  function goHome() {
+    clearInterval(state.timer);
+    clearInterval(state.breakTimer);
+    showScreen("home");
+  }
+  $("#homeBtn").addEventListener("click", () => {
+    const inTest = !screens.test.classList.contains("hidden") || !screens.break.classList.contains("hidden");
+    if (inTest) {
+      if (confirm("هل تريد الخروج من الاختبار؟ سيتم فقد التقدم الحالي.")) goHome();
+    } else {
+      goHome();
+    }
+  });
+
+  // ========== إعلان منصة اجتاز كل دقيقتين ==========
+  const promoOverlay = $("#promoOverlay");
+  const promoCloseBtn = $("#promoCloseBtn");
+  let promoTimer;
+
+  function showPromo() {
+    promoOverlay.classList.add("show");
+  }
+  function hidePromo() {
+    promoOverlay.classList.remove("show");
+    resetPromoTimer();
+  }
+  function resetPromoTimer() {
+    clearInterval(promoTimer);
+    promoTimer = setInterval(showPromo, 120000); // كل دقيقتين (120,000 مللي ثانية)
+  }
+
+  promoCloseBtn.addEventListener("click", hidePromo);
+  // بدء المؤقت عند تحميل الصفحة
+  resetPromoTimer();
+  // إظهار أول إعلان بعد دقيقتين أيضاً، لكن يمكننا إظهاره بعد 5 ثوانٍ كتجربة أولى؟ لا، الطلب "كل دقيقتين يظهر له رسالة" لذا ننتظر أول دقيقتين، ثم يظهر.
+  // لكن ربما نريد أن يظهر أول إعلان بعد فترة قصيرة مثل 5 ثوانٍ تجريبياً؟ لا، سنلتزم بدقيقتين.
+  // لكن يمكن أن نضبط setTimeout لأول ظهور بعد دقيقتين، ثم setInterval.
+  // resetPromoTimer يفعل setInterval فقط. نحتاج أيضاً استدعاء أول مرة بعد دقيقتين.
+  // لذلك سنقوم بضبط setTimeout لأول مرة، ثم setInterval.
+  (function initFirstPromo() {
+    setTimeout(() => {
+      showPromo();
+      resetPromoTimer(); // يعيد ضبط المؤقت بعد الإظهار الأول
+    }, 120000);
+  })();
+
+</script>
+</body>
+</html>
